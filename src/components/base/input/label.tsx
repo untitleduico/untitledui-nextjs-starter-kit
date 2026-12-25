@@ -8,11 +8,17 @@ import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { cx } from "@/utils/cx";
 
 interface LabelProps extends AriaLabelProps {
+    /** The label text, rendered before the required asterisk and the tooltip trigger. */
     children: ReactNode;
+    /** Whether the required asterisk is tinted with the error color. When left undefined, it follows the invalid state of the surrounding field instead. */
     isInvalid?: boolean;
+    /** Whether the required asterisk is shown. When left undefined, it appears only if the surrounding field is marked required. */
     isRequired?: boolean;
+    /** Title text for a help tooltip. Setting it renders a help icon after the label that stays interactive even when the field is disabled. */
     tooltip?: string;
+    /** Supporting text shown under the tooltip title. Only rendered when `tooltip` is set. */
     tooltipDescription?: string;
+    /** Ref to the underlying label element. */
     ref?: Ref<HTMLLabelElement>;
 }
 
@@ -45,6 +51,10 @@ export const Label = ({ isInvalid, isRequired, tooltip, tooltipDescription, clas
             {tooltip && (
                 <Tooltip title={tooltip} description={tooltipDescription} placement="top">
                     <TooltipTrigger
+                        // Fields like Select and ComboBox pass their trigger props (id, aria-haspopup, onPress)
+                        // to every button inside them. `slot={null}` opts out, so the help icon doesn't become
+                        // a second dropdown trigger.
+                        slot={null}
                         // `TooltipTrigger` inherits the disabled state from the parent form field
                         // but we don't that. We want the tooltip be enabled even if the parent
                         // field is disabled.
